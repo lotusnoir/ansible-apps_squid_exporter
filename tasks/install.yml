@@ -167,6 +167,9 @@
     daemon_reload: true
   become: true
 
+- name: "Flush handlers"
+  ansible.builtin.meta: flush_handlers
+
 - name: "Wait for squid_exporter to listen on its metrics port"
   ansible.builtin.wait_for:
     port: "{{ squid_exporter_listen_port }}"
